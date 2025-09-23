@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 
-const Country = ({country}) => {
+const Country = ({country, handleVisitedCountry}) => {
     // console.log(country)
     const [visited, setVisited] = useState(false)
     const handleButton = ()=>{
         setVisited(!visited)
+        handleVisitedCountry(country)
     }
     return (
         <div className={`card ${visited && 'visited-card'}`}>
