@@ -13,6 +13,11 @@ const Countries = ({ countriesDataPromise }) => {
         <div>
             <h2>Country Info: {countries.length}</h2>
             <h2>Total Visited Country : {visitedCountry.length}</h2>
+            <ol className='name-list'>
+                {
+                    visitedCountry.map(visited => <li>{visited.name.common}</li>)
+                }
+            </ol>
             <div className='country-container'>
                 {
                     countries.map(country => <Country handleVisitedCountry={handleVisitedCountry} key={country.ccn3.ccn3} country={country}></Country>)
